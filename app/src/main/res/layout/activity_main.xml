@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1117"
+    android:orientation="vertical">
+
+    <!-- 顶部遥控器工具栏 -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#161B22"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/btn_selector"
+            android:focusable="true"
+            android:minWidth="64dp"
+            android:text="← 后退"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_forward"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/btn_selector"
+            android:focusable="true"
+            android:minWidth="64dp"
+            android:text="前进 →"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_reload"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/btn_selector"
+            android:focusable="true"
+            android:minWidth="64dp"
+            android:text="↻ 刷新"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_home"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/btn_selector"
+            android:focusable="true"
+            android:minWidth="64dp"
+            android:text="⌂ 主页"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <!-- 地址与搜索框（点击弹出输入，支持网址或关键词） -->
+        <Button
+            android:id="@+id/btn_url_bar"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_selector"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:gravity="center_vertical|start"
+            android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="输入网址或搜索词..."
+            android:textAllCaps="false"
+            android:textColor="#E2E8F0"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_cursor_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/btn_selector"
+            android:focusable="true"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="虚拟鼠标: 关"
+            android:textColor="#FFD166"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_ua_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/btn_selector"
+            android:focusable="true"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="UA: 桌面版"
+            android:textColor="#7DD3FC"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_hide_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/btn_selector"
+            android:focusable="true"
+            android:minWidth="64dp"
+            android:text="全屏"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 网页加载进度条 -->
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:max="100"
+        android:progressTint="#3B82F6"
+        android:visibility="gone" />
+
+    <!-- 网页容器 + 虚拟鼠标指针层 -->
+    <FrameLayout
+        android:id="@+id/web_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <WebView
+            android:id="@+id/web_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/virtual_cursor"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@android:drawable/ic_menu_mylocation"
+            android:tint="#FF3B30"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
